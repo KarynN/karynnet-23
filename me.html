@@ -650,11 +650,11 @@ function parseCSV(text) {
 }
 
 // Load media map then me.txt
-fetch('media-map.csv?v=20261117-p57', { cache: 'no-cache' })
+fetch('media-map.csv?v=20261215-talk', { cache: 'no-cache' })
   .then(r => r.text())
   .then(csv => {
     MEDIA_MAP = parseCSV(csv);
-    return fetch('me.txt?v=20261117-p57', { cache: 'no-cache' });
+    return fetch('me.txt?v=20261215-talk', { cache: 'no-cache' });
   })
   .then(r => r.text())
   .then(text => {
@@ -1048,7 +1048,9 @@ function createLinkWindow(url, folder, pos, delay, coverImage, embedVideo) {
     const body = document.createElement('div');
     body.className = 'preview-body';
     const img = document.createElement('img');
-    img.src = MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(coverImage);
+    img.src = coverImage.startsWith('/')
+      ? coverImage
+      : MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(coverImage);
     img.addEventListener('click', () => window.open(url, '_blank'));
     img.addEventListener('load', function() {
       const w = Math.min(this.naturalWidth, 380);
