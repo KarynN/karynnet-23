@@ -791,6 +791,11 @@ function makeDraggable(el, handleSelector, allowOffscreen) {
 makeDraggable(document.getElementById('textedit-window'), '.titlebar', true);
 makeDraggable(document.getElementById('press-window'), '.titlebar');
 
+// Focus the whole press window, including its content and links, on click/tap.
+const pressWindow = document.getElementById('press-window');
+pressWindow.addEventListener('pointerdown', () => bringToFront(pressWindow), { capture: true });
+pressWindow.addEventListener('focusin', () => bringToFront(pressWindow));
+
 // Make finder window draggable
 makeDraggable(document.getElementById('finder-frame-window'), '.titlebar');
 // Toggle finder window via red/yellow dots and folder icon
@@ -1204,7 +1209,9 @@ function openRecentWorks() {
   });
   // Let the images load and their staggered opening animations finish first.
   Promise.all([...imagesReady, new Promise(resolve => setTimeout(resolve, 1000))])
-    .then(() => bringToFront(bio));
+    .then(() => {
+      if (Number(pressWindow.style.zIndex) !== topZ) bringToFront(bio);
+    });
 }
 
 function getProjectUrl(folder) {
@@ -1264,7 +1271,9 @@ function bindTriggers() {
       }
       // Bring me.txt back to front after a moment
       setTimeout(() => {
-        bringToFront(document.getElementById('textedit-window'));
+        if (Number(pressWindow.style.zIndex) !== topZ) {
+          bringToFront(document.getElementById('textedit-window'));
+        }
       }, 1000);
     });
 
@@ -1296,7 +1305,7 @@ function bindTriggers() {
 }
 
 // Press window
-fetch('press.txt')
+fetch('press.txt?v=20261215-talk-2025', { cache: 'no-cache' })
   .then(r => r.text())
   .then(text => {
     const body = document.getElementById('press-body');
