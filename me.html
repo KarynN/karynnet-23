@@ -194,20 +194,16 @@
       margin-top: 0;
     }
     #press-body a {
-      color: #333;
-      text-decoration: underline;
+      color: #5a94ad;
+      text-decoration: none;
       font-family: 'Jura', sans-serif;
-    }
-    #press-body a:hover {
-      color: #5a94ad;
-    }
-    #press-body a.featured-talk {
-      color: #5a94ad;
       text-shadow: 0 0 6px rgba(90, 148, 173, 0.5), 0 0 14px rgba(90, 148, 173, 0.3);
     }
-    #press-body a.featured-talk:hover {
+    #press-body a:hover,
+    #press-body a:focus-visible {
       color: #4a849d;
-      text-shadow: 0 0 8px rgba(80, 130, 255, 0.7), 0 0 18px rgba(80, 130, 255, 0.4);
+      text-decoration: none;
+      text-shadow: 0 0 8px rgba(80, 130, 255, 0.7), 0 0 18px rgba(80, 130, 255, 0.4), 0 0 28px rgba(80, 130, 255, 0.2);
     }
     #press-body .award-line {
       font-family: 'Jura', sans-serif;
@@ -1325,9 +1321,6 @@ fetch('press.txt?v=20261215-talk-2025', { cache: 'no-cache' })
           p.style.margin = '4px 0';
           const a = document.createElement('a');
           a.href = linkMatch[2];
-          if (linkMatch[2] === 'https://www.youtube.com/watch?v=BWBi7yPqz3w') {
-            a.classList.add('featured-talk');
-          }
           a.target = '_blank';
           a.textContent = linkMatch[1];
           p.appendChild(a);
