@@ -1,8 +1,4 @@
-Hi! My name is [1]Karyn[/1]. I'm originally from Tokyo, came to the US to go to [4]MIT[/4] and now based as an artist and engineer in New York. I am deeply obsessed with the technical infrastructure of systems that shape communication, perception.
-
-[sja_talk]Watch my talk for the Steve Jobs Archive fellowship[/sja_talk].
-
-I LOVE chasing weird problems like:
+Hi! My name is [1]Karyn[/1]. I'm originally from Tokyo, came to the US to go to [4]MIT[/4] and now based as an artist and engineer in New York. I am deeply obsessed with the technical infrastructure of systems that shape communication, perception. I LOVE chasing weird problems like:
 
 - [17] When we rely on technology as an intermediary for vision, how do we validate its interpretations? [/17] And how to make a microscopic film by using the kinetic energy of light to [20]puppeteer neurons [/20]
 Nick Knight, SHOWStudio, Steve Jobs Archive

@@ -201,6 +201,14 @@
     #press-body a:hover {
       color: #5a94ad;
     }
+    #press-body a.featured-talk {
+      color: #5a94ad;
+      text-shadow: 0 0 6px rgba(90, 148, 173, 0.5), 0 0 14px rgba(90, 148, 173, 0.3);
+    }
+    #press-body a.featured-talk:hover {
+      color: #4a849d;
+      text-shadow: 0 0 8px rgba(80, 130, 255, 0.7), 0 0 18px rgba(80, 130, 255, 0.4);
+    }
     #press-body .award-line {
       font-family: 'Jura', sans-serif;
       color: #333;
@@ -650,11 +658,11 @@ function parseCSV(text) {
 }
 
 // Load media map then me.txt
-fetch('media-map.csv?v=20261215-talk', { cache: 'no-cache' })
+fetch('media-map.csv?v=20261215-recent-talk', { cache: 'no-cache' })
   .then(r => r.text())
   .then(csv => {
     MEDIA_MAP = parseCSV(csv);
-    return fetch('me.txt?v=20261215-talk', { cache: 'no-cache' });
+    return fetch('me.txt?v=20261215-recent-talk', { cache: 'no-cache' });
   })
   .then(r => r.text())
   .then(text => {
@@ -997,7 +1005,7 @@ function getEmbedUrl(url) {
   return null;
 }
 
-function createLinkWindow(url, folder, pos, delay, coverImage, embedVideo) {
+function createLinkWindow(url, folder, pos, delay, coverImage, embedVideo, title) {
   delay = delay || 0;
 
   const win = document.createElement('div');
@@ -1020,12 +1028,12 @@ function createLinkWindow(url, folder, pos, delay, coverImage, embedVideo) {
   tb.innerHTML = '<div class="traffic-lights"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>';
   const titleSpan = document.createElement('span');
   titleSpan.className = 'link-title';
-  titleSpan.textContent = hostname; // fallback, replaced when title loads
+  titleSpan.textContent = title || hostname; // fallback, replaced when title loads
   tb.appendChild(titleSpan);
   win.appendChild(tb);
 
   // Try to fetch page title
-  fetch('https://corsproxy.io/?' + encodeURIComponent(url))
+  if (!title) fetch('https://corsproxy.io/?' + encodeURIComponent(url))
     .then(r => r.text())
     .then(html => {
       const m = html.match(/<title[^>]*>([^<]+)<\/title>/i);
@@ -1170,20 +1178,24 @@ function spawnFolder(folder) {
 
 // Open a curated selection of recent work alongside the bio on each visit.
 function openRecentWorks() {
-  // Open back to front: Surface Tension, H&M, 7×7, then TRP.
+  // Open back to front, with the fellowship talk above the recent projects.
   const recentWorks = [
     { folder: '17', file: 's_Lara Hughes Install 2.jpg', title: 'Recently — Surface Tension' },
     { folder: 'large_interactives', file: 'web_media_h&m_h&mxshowtsudio.jpg', title: 'Recently — H&M x SHOWstudio' },
     { folder: '7x7', file: '683482950_18586864006031237_2957485152704557779_n.jpg', title: 'Recently — Rhizome 7×7' },
-    { folder: 'large_interactives', file: 'web_media_trpxwired_62040010.JPEG', title: 'Recently — T. Rowe Price x WIRED' }
+    { folder: 'large_interactives', file: 'web_media_trpxwired_62040010.JPEG', title: 'Recently — T. Rowe Price x WIRED' },
+    { folder: 'sja_talk', cover: '/images/steve-jobs-archive-talk.png', url: 'https://www.youtube.com/watch?v=BWBi7yPqz3w', title: 'Recently — Steve Jobs Archive fellowship talk' }
   ];
   const bio = document.getElementById('textedit-window');
   const positions = getScatterPositions(recentWorks.length, bio.getBoundingClientRect());
   const imagesReady = recentWorks.map((work, i) => {
-    const win = createPreviewWindow(work.file, work.folder, positions[i], i * 120, 'recent-works');
+    const win = work.url
+      ? createLinkWindow(work.url, work.folder, positions[i], i * 120, work.cover, null, work.title)
+      : createPreviewWindow(work.file, work.folder, positions[i], i * 120, 'recent-works');
+    win.dataset.folder = 'recent-works';
     const img = win.querySelector('img');
     img.alt = work.title;
-    win.querySelector('.titlebar-text').textContent = work.title;
+    win.querySelector('.titlebar-text, .link-title').textContent = work.title;
     return new Promise(resolve => {
       if (img.complete) return resolve();
       img.addEventListener('load', resolve, { once: true });
@@ -1304,6 +1316,9 @@ fetch('press.txt')
           p.style.margin = '4px 0';
           const a = document.createElement('a');
           a.href = linkMatch[2];
+          if (linkMatch[2] === 'https://www.youtube.com/watch?v=BWBi7yPqz3w') {
+            a.classList.add('featured-talk');
+          }
           a.target = '_blank';
           a.textContent = linkMatch[1];
           p.appendChild(a);
