@@ -625,7 +625,21 @@ let MEDIA_MAP = {};
 
 const MEDIA_BASE = 'https://media.karynnakamura.com/web_media';
 
-const VIDEO_EXTS = ['.mov','.mp4','.MOV','.MP4'];
+// Keep the CSV identifiers stable for older cached pages and Recent.
+const projectMedia = {
+  "large_interactives/web_media_h&m_h&mxshowtsudio.jpg": "https://media.karynnakamura.com/projects/2026/h-m-u-i/images/web-media-h-m-h-mxshowtsudio-web-3081c4b5dd73ff15.webp",
+  "7x7/683482950_18586864006031237_2957485152704557779_n.jpg": "https://media.karynnakamura.com/projects/2026/rhizome-7x7/images/683482950-18586864006031237-2957485152704557779-n-web-0a8bcd643fe8ccdb.webp",
+  "large_interactives/web_media_trpxwired_62040010.JPEG": "https://media.karynnakamura.com/projects/2026/wired-x-trp/images/web-media-trpxwired-62040010-web-9e083ddae93a9ebd.webp",
+  "spitballs/1777476599043-gbgmv4-spit2.png": "https://media.karynnakamura.com/projects/2026/spitballs/images/1777476599043-gbgmv4-spit2-web-1a54f305303d2a14.webp",
+  "large_interactives/web_media_PaulMcCartney_paul-mccartney-snl-performance-may-16-2026-screengrab-billboard-1800.png": "https://media.karynnakamura.com/projects/2026/snl-paul-mccartney/images/snl-performance-web-7d57b42874b4ec1f.webp",
+  "large_interactives/web_media_h&m_260917-H&M&YOU&I-LFW26-JakeDavis-@jakephilipdavis-@khromacollective-4954-2.jpg": "https://media.karynnakamura.com/projects/2026/h-m-u-i/images/web-media-h-m-260917-h-m-you-i-lfw26-jakedavis-jakephilipdavis-kh-web-b2b4082e8646e999.webp",
+  "large_interactives/web_media_trpxwired_AA80EB03-2108-4345-9B5E-F4142ACC52DD.MOV": "https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm"
+};
+function mediaURL(folder, file) {
+  return projectMedia[folder + '/' + file] || MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(file);
+}
+
+const VIDEO_EXTS = ['.webm','.mov','.mp4','.MOV','.MP4'];
 
 function isVideo(filename) {
   return VIDEO_EXTS.some(ext => filename.endsWith(ext));
@@ -930,7 +944,7 @@ function getScatterPositions(count, windowRect) {
 
 function createPreviewWindow(file, folder, pos, delay, group = folder) {
   delay = delay || 0;
-  const src = MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(file);
+  const src = mediaURL(folder, file);
 
   const win = document.createElement('div');
   win.className = 'preview-window';
@@ -946,9 +960,19 @@ function createPreviewWindow(file, folder, pos, delay, group = folder) {
   const body = document.createElement('div');
   body.className = 'preview-body';
 
-  if (isVideo(file)) {
+  if (isVideo(src)) {
     const mediaEl = document.createElement('video');
-    mediaEl.src = src;
+    if (src === 'https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm') {
+      const fallback = 'https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-fallback-a3d1508969ec0a5b.mp4';
+      for (const [url, type] of [[src, 'video/webm'], [fallback, 'video/mp4']]) {
+        const source = document.createElement('source');
+        source.src = url;
+        source.type = type;
+        mediaEl.appendChild(source);
+      }
+    } else {
+      mediaEl.src = src;
+    }
     mediaEl.autoplay = true;
     mediaEl.muted = true;
     mediaEl.loop = true;
@@ -1226,7 +1250,7 @@ function getMobileImages(folder) {
   if (!entries) return [];
   return entries
     .filter(e => e.type === 'file' && !VIDEO_EXTS.some(ext => e.value.endsWith(ext)))
-    .map(e => MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(e.value));
+    .map(e => mediaURL(folder, e.value));
 }
 
 function spawnMobileImages(folder) {

@@ -460,8 +460,9 @@ button.portfolio-info-open:hover {
 <script>
 const PROJECTS = [
 	{
-		hosted: "https://media.karynnakamura.com/portfolio/spitballs_1.mp4",
+		hosted: "https://media.karynnakamura.com/projects/2026/spitballs/video/spitballs-1-web-a12a2c163173bb56.webm",
 		title: "Spitballs",
+		fallback: "https://media.karynnakamura.com/projects/2026/spitballs/video/spitballs-1-fallback-1ec11f2ce78a7c6d.mp4",
 		skills: ["Procedural Animation", "Web"]
 	},
 	{
@@ -565,7 +566,7 @@ const PROJECTS = [
 	}
 ];
 
-const VIDEO_EXTS = ['.mov', '.mp4', '.MOV', '.MP4'];
+const VIDEO_EXTS = ['.webm', '.mov', '.mp4', '.MOV', '.MP4'];
 function isVideo(f) { return VIDEO_EXTS.some(ext => f.endsWith(ext)); }
 
 function extLabel(url) {
@@ -598,7 +599,16 @@ PROJECTS.forEach((p, i) => {
 	let media;
 	if (isVideo(src)) {
 		media = document.createElement('video');
-		media.src = src;
+		if (p.fallback) {
+			for (const [url, type] of [[src, 'video/webm'], [p.fallback, 'video/mp4']]) {
+				const source = document.createElement('source');
+				source.src = url;
+				source.type = type;
+				media.appendChild(source);
+			}
+		} else {
+			media.src = src;
+		}
 		media.autoplay = true;
 		media.muted = true;
 		media.loop = true;
