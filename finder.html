@@ -214,7 +214,7 @@ let currentFilter = 'all';
 let mode = 0; // 0=format, 1=concept, 2=year
 let collapsed = new Set();
 
-fetch('spread.csv?v=cd48088')
+fetch('spread.csv?v=r2-20261231')
   .then(r => r.text())
   .then(csv => {
     DATA = parseCSV(csv);
