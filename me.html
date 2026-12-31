@@ -623,7 +623,6 @@
 <script>
 let MEDIA_MAP = {};
 
-const MEDIA_BASE = 'https://media.karynnakamura.com/web_media';
 
 // Keep the CSV identifiers stable for older cached pages and Recent.
 const projectMedia = {
@@ -633,10 +632,72 @@ const projectMedia = {
   "spitballs/1777476599043-gbgmv4-spit2.png": "https://media.karynnakamura.com/projects/2026/spitballs/images/1777476599043-gbgmv4-spit2-web-1a54f305303d2a14.webp",
   "large_interactives/web_media_PaulMcCartney_paul-mccartney-snl-performance-may-16-2026-screengrab-billboard-1800.png": "https://media.karynnakamura.com/projects/2026/snl-paul-mccartney/images/snl-performance-web-7d57b42874b4ec1f.webp",
   "large_interactives/web_media_h&m_260917-H&M&YOU&I-LFW26-JakeDavis-@jakephilipdavis-@khromacollective-4954-2.jpg": "https://media.karynnakamura.com/projects/2026/h-m-u-i/images/web-media-h-m-260917-h-m-you-i-lfw26-jakedavis-jakephilipdavis-kh-web-b2b4082e8646e999.webp",
-  "large_interactives/web_media_trpxwired_AA80EB03-2108-4345-9B5E-F4142ACC52DD.MOV": "https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm"
+  "large_interactives/web_media_trpxwired_AA80EB03-2108-4345-9B5E-F4142ACC52DD.MOV": "https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm",
+  "17/s_Lara Hughes Install 2.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/s-lara-hughes-install-2-web-0ce56b0aab2b4cee.webp",
+  "1/B716F582-A991-481F-B42C-3357F1AF42C3.jpg": "https://media.karynnakamura.com/site/personal/about/images/b716f582-a991-481f-b42c-3357f1af42c3-web-a218f0ca439a7710.webp",
+  "1/edit4.jpg": "https://media.karynnakamura.com/site/personal/about/images/edit4-web-f752a8947018fd1c.webp",
+  "1/IMG_1090 copy.JPG": "https://media.karynnakamura.com/site/personal/about/images/img-1090-copy-web-f1f80992f79cb4ab.webp",
+  "1/karyn edits-2191-2.jpg": "https://media.karynnakamura.com/site/personal/about/images/karyn-edits-2191-2-web-dedebfba99f46f21.webp",
+  "2/1,348,345km2.png": "https://media.karynnakamura.com/projects/2021/diy-world-map-for-cartographic-nihilists/images/1-348-345km2-web-7f9cae636b0a82e6.webp",
+  "2/Screen Shot 2023-01-15 at 23.20.13.png": "https://media.karynnakamura.com/projects/2021/web-experiments/images/13-automatic-rain-web-495f634ccdcb3099.webp",
+  "2/Screen Shot 2023-01-15 at 23.20.37.png": "https://media.karynnakamura.com/projects/2021/infinite-magazine-website/images/16-infiniteweb-web-486477f7cb15bba6.webp",
+  "2/Screen Shot 2023-01-15 at 23.22.49.png": "https://media.karynnakamura.com/projects/2021/monopo-nyc-website/images/5-monopo-nyc-web-37d725526c1f245d.webp",
+  "2/Screen Shot 2023-01-15 at 23.50.26.png": "https://media.karynnakamura.com/projects/2020/10-second-reverberations/images/screen-shot-2023-01-15-at-23-50-26-web-6558f447c42009a6.webp",
+  "2/Screen Shot 2023-02-10 at 0.09.56.png": "https://media.karynnakamura.com/projects/2022/web-barcode/images/screen-shot-2023-02-10-at-0-09-56-web-5ca50f189b7831f6.webp",
+  "3/DSCF1659.jpg": "https://media.karynnakamura.com/projects/2021/enclosing-nothing/images/dscf1659-web-0657a50799089edd.webp",
+  "3/Screen Shot 2023-01-15 at 20.22.34.png": "https://media.karynnakamura.com/projects/2021/public-intervention-projections/images/4-screen-shot-2023-01-15-at-20-22-34-web-6260d33da0709920.webp",
+  "3/Screen Shot 2023-01-15 at 21.58.07.png": "https://media.karynnakamura.com/projects/2021/interactive-projection-installations/images/1-hybrid-moment-web-236830707baaa032.webp",
+  "3/Screen Shot 2023-01-15 at 21.59.00.png": "https://media.karynnakamura.com/projects/2021/interactive-projection-installations/images/screen-shot-2023-01-15-at-21-59-00-web-4e2d410586979c10.webp",
+  "3/Screen Shot 2023-01-15 at 22.02.41.png": "https://media.karynnakamura.com/projects/2021/interactive-projection-installations/images/screen-shot-2023-01-15-at-22-02-41-web-78ecd8a4503540cd.webp",
+  "3/cover copy.png": "https://media.karynnakamura.com/projects/2021/public-intervention-projections/images/1-speakevil-web-152108ee1db93497.webp",
+  "3/mappmontreal.jpeg": "https://media.karynnakamura.com/projects/2021/sound-paths/images/8-mappmontreal-web-4125d67b8ecbc434.webp",
+  "3/still2.png": "https://media.karynnakamura.com/projects/2023/this-program-cannot-be-paused-shibuya-tv/images/still2-web-69ec55ac55d7e378.webp",
+  "4/Screen Shot 2022-05-21 at 10.09.08.png": "https://media.karynnakamura.com/site/personal/about/images/screen-shot-2022-05-21-at-10-09-08-web-a433d24c04347006.webp",
+  "5/DSC00555.jpg": "https://media.karynnakamura.com/projects/2022/116-x-31/images/dsc00555-web-415b96c2e7f222df.webp",
+  "6/IMG_2288.jpeg": "https://media.karynnakamura.com/projects/2023/r-d-pub/images/img-2288-web-bfbcbdd3b3940aad.webp",
+  "6/guttedpub.png": "https://media.karynnakamura.com/projects/2023/r-d-pub/images/guttedpub-web-dbcf2a88213a64e3.webp",
+  "7/_DSF6390-Edit.jpg": "https://media.karynnakamura.com/projects/2023/noise-pile/images/dsf6390-edit-web-9633cb147196c1ec.webp",
+  "8/ps3.mov": "https://media.karynnakamura.com/projects/2024/perfect-syntax/video/ps3-web-67c93917326b985e.webm",
+  "8/nowness.png": "https://media.karynnakamura.com/projects/2024/perfect-syntax/images/nowness-web-929724c0ab2e88b7.webp",
+  "9/403E24ED-366D-4154-AFE4-084ED52CB674.jpg": "https://media.karynnakamura.com/projects/2023/digging/images/403e24ed-366d-4154-afe4-084ed52cb674-web-0873cf4c2f2a6f1d.webp",
+  "9/649BDC4D-DAFD-4DD4-A63B-F7B6DC5E60DE.jpg": "https://media.karynnakamura.com/projects/2022/are-you-soft/images/649bdc4d-dafd-4dd4-a63b-f7b6dc5e60de-web-a6a7b31226a4cc7d.webp",
+  "9/Device_for_deterritorialization1.jpeg": "https://media.karynnakamura.com/projects/2024/device-for-deterritorialization/images/device-for-deterritorialization1-web-28d1d8b1a90fb982.webp",
+  "9/digging-img2.jpg": "https://media.karynnakamura.com/projects/2023/digging/images/digging-img2-web-e6bdd56ccd513bba.webp",
+  "10/obsolete.jpg": "https://media.karynnakamura.com/site/personal/about/images/obsolete-web-6a8617fd1f8cb836.webp",
+  "11/VisualizeNYC.png": "https://media.karynnakamura.com/projects/2021/data-visualizations/images/visualizenyc-web-eeba78d7f2c2e84f.webp",
+  "12/regressionshome.png": "https://media.karynnakamura.com/projects/2023/mit-regressions-trailer/images/regressionshome-web-5533fcb44397f35a.webp",
+  "13/A36AC81E-B66E-426B-9BF4-8BD28CD6E219.jpg": "https://media.karynnakamura.com/projects/2024/hai-lab/images/a36ac81e-b66e-426b-9bf4-8bd28cd6e219-web-5098574de3b74839.webp",
+  "13/guide9title.jpg": "https://media.karynnakamura.com/projects/2024/hai-lab/images/guide9title-web-4fd7c03b1d481a39.webp",
+  "13/sd_portrait3_019.jpg": "https://media.karynnakamura.com/projects/2024/hai-lab/images/sd-portrait3-019-web-bc16af0873f748e3.webp",
+  "15/gfr9152-fthenakis.jpg": "https://media.karynnakamura.com/projects/2024/situ/images/gfr9152-fthenakis-web-1d0bf6cc164babf4.webp",
+  "17/0CD6B94D-45A7-49F3-8F5D-797037C5933D.JPG": "https://media.karynnakamura.com/projects/2025/surface-tension/images/0cd6b94d-45a7-49f3-8f5d-797037c5933d-web-2b76cd155e719790.webp",
+  "17/ST_-20.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/st-20-web-725cdfae81b73bec.webp",
+  "17/s_Lara Hughes Install.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/s-lara-hughes-install-web-8ef0e2948a51e448.webp",
+  "17/diffusionprocess.001.jpeg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/diffusionprocess-001-web-b86de09e2d19b5db.webp",
+  "17/transformation.001.jpeg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/transformation-001-web-695ce7776eeabfba.webp",
+  "17/s_J5A9696.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/s-j5a9696-web-1f9b831a90c769b6.webp",
+  "17/IMG_2165.mp4": "https://media.karynnakamura.com/projects/2025/surface-tension/video/img-2165-web-8088de72e737e913.mp4",
+  "17/Rdispcompd.1.mp4": "https://media.karynnakamura.com/projects/2025/surface-tension/video/rdispcompd-1-web-efd30641a7e9114b.webm",
+  "17/st_page.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/st-page-web-32f1b8d0f01b88e6.webp",
+  "19/characterizing_photorealism.png": "https://media.karynnakamura.com/projects/2024/hai-lab/images/characterizing-photorealism-web-7f7c206840a545be.webp",
+  "19/how_to_distinguish.png": "https://media.karynnakamura.com/projects/2024/hai-lab/images/how-to-distinguish-web-847d91c5718a01f9.webp",
+  "20/A0F270BA-39F4-4713-A103-AA5ACF3857DB.jpg": "https://media.karynnakamura.com/projects/2025/surface-tension/images/a0f270ba-39f4-4713-a103-aa5acf3857db-web-7bd76c4d466101cc.webp",
+  "20/HO.mp4": "https://media.karynnakamura.com/projects/2025/surface-tension/video/ho-web-88155c669f66f318.webm",
+  "21/7040296e917547b6b924775ee2175970.mp4": "https://media.karynnakamura.com/projects/2025/boring-reality/video/7040296e917547b6b924775ee2175970-web-6e8bcb8865bef452.mp4",
+  "21/7c02380f3e644694bfad839995993d3a.mp4": "https://media.karynnakamura.com/projects/2025/boring-reality/video/7c02380f3e644694bfad839995993d3a-web-31020ebf95794f45.mp4",
+  "21/IMG_8472.jpg": "https://media.karynnakamura.com/projects/2025/boring-reality/images/img-8472-web-bbe8e8cc259d129c.webp",
+  "21/boringreality.jpg": "https://media.karynnakamura.com/projects/2025/boring-reality/images/boringreality-web-def6b302f549596e.webp",
+  "p57/D6984D51-D6F3-46D0-BA70-6DB9322B7B5F.JPG": "https://media.karynnakamura.com/projects/2025/google-pier-57/images/d6984d51-d6f3-46d0-ba70-6db9322b7b5f-web-3dfa86654db66cd5.webp",
+  "p57/PXL_20260225_014322179~2.MP4": "https://media.karynnakamura.com/projects/2025/google-pier-57/video/pxl-20260225-014322179-2-web-4c0b8c66071ceda7.mp4"
+};
+const videoFallbacks = {
+  "https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm": "https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-fallback-a3d1508969ec0a5b.mp4",
+  "https://media.karynnakamura.com/projects/2024/perfect-syntax/video/ps3-web-67c93917326b985e.webm": "https://media.karynnakamura.com/projects/2024/perfect-syntax/video/ps3-fallback-e6936140bd0b23f3.mp4",
+  "https://media.karynnakamura.com/projects/2025/surface-tension/video/rdispcompd-1-web-efd30641a7e9114b.webm": "https://media.karynnakamura.com/projects/2025/surface-tension/video/rdispcompd-1-fallback-cfe0c722b5ab10fc.mp4",
+  "https://media.karynnakamura.com/projects/2025/surface-tension/video/ho-web-88155c669f66f318.webm": "https://media.karynnakamura.com/projects/2025/surface-tension/video/ho-fallback-4853651aa02a88ee.mp4"
 };
 function mediaURL(folder, file) {
-  return projectMedia[folder + '/' + file] || MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(file);
+  return projectMedia[folder + '/' + file];
 }
 
 const VIDEO_EXTS = ['.webm','.mov','.mp4','.MOV','.MP4'];
@@ -962,8 +1023,8 @@ function createPreviewWindow(file, folder, pos, delay, group = folder) {
 
   if (isVideo(src)) {
     const mediaEl = document.createElement('video');
-    if (src === 'https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-web-e9f3c13127f31dbd.webm') {
-      const fallback = 'https://media.karynnakamura.com/projects/2026/wired-x-trp/video/web-media-trpxwired-aa80eb03-2108-4345-9b5e-f4142acc52dd-fallback-a3d1508969ec0a5b.mp4';
+    const fallback = videoFallbacks[src];
+    if (fallback) {
       for (const [url, type] of [[src, 'video/webm'], [fallback, 'video/mp4']]) {
         const source = document.createElement('source');
         source.src = url;
@@ -1083,7 +1144,7 @@ function createLinkWindow(url, folder, pos, delay, coverImage, embedVideo, title
     const img = document.createElement('img');
     img.src = coverImage.startsWith('/')
       ? coverImage
-      : MEDIA_BASE + '/' + folder + '/' + encodeURIComponent(coverImage);
+      : mediaURL(folder, coverImage);
     img.addEventListener('click', () => window.open(url, '_blank'));
     img.addEventListener('load', function() {
       const w = Math.min(this.naturalWidth, 380);
